@@ -1,0 +1,13 @@
+#ignore huge log traces (Compiled exe, object files, etc.)
+traces/
+*.bz2
+sim
+sim.exe
+*.o
+*.obj
+__pycache__/
+*.pyc
+.venv/
+venv/
+# ignore local config
+.vscode/
