@@ -21,6 +21,31 @@ To reproduce the run locally:
 ## Build & Run
 
 ### 1. Compile and Run the C++20 Simulator
+
+**Linux / macOS:**
 ```bash
 g++ -std=c++20 -O2 -Wall -Wextra src/main.cpp -o sim
 ./sim results/summary.csv traces/int_1 traces/fp_1 traces/mm_1
+```
+
+**Windows (PowerShell):**
+```powershell
+g++ -std=c++20 -O2 -Wall -Wextra src/main.cpp -o sim.exe
+.\sim.exe results/summary.csv traces/int_1 traces/fp_1 traces/mm_1
+```
+
+### 2. Generate Visualization Charts
+
+Install the Python dependencies (`pandas`, `matplotlib`, `numpy`) if needed, then run from the repository root:
+
+```bash
+python scripts/plot_results.py
+```
+
+This reads `results/summary.csv` and writes the three comparison charts to `results/charts/`.
+
+## Metrics Evaluated
+
+- **Predictors:** Static Always-Taken, Static Always-Not-Taken, 1-Bit Dynamic, and 2-Bit Saturating Counter (initialized to Weakly Not-Taken, state `1`).
+- **BHT Sizes:** 64, 256, 1024, and 4096 entries (indexed via `pc & (size - 1)`).
+- **Reported Metrics:** Total branches, misprediction count, prediction accuracy (`%`), misprediction rate (`%`), and estimated lost pipeline cycles for a classic 5-stage pipeline (**3-cycle** penalty) and a modern deep pipeline (**15-cycle** penalty).
